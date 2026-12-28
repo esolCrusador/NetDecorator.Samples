@@ -3,8 +3,8 @@ using NetDecorator;
 namespace LoggingSample;
 
 /// <summary>
-/// Logging-only decorator: the method name is the session state, so argument,
-/// result, and exception lines all carry it.
+/// Logging-only decorator: argument, result, and exception lines are all
+/// prefixed with the method name supplied in every hook invocation.
 /// </summary>
 public class LoggingDecorator : IDecorator
 {
@@ -12,14 +12,14 @@ public class LoggingDecorator : IDecorator
 
     public LoggingDecorator(TextWriter writer) => _writer = writer;
 
-    public ExecutionHandler OnExecution() => new ExecutionHandler<string>
+    public ExecutionHandler OnExecution() => new()
     {
-        OnStart = (className, methodName) => methodName,
-        OnLogArguments = (method, arguments) =>
-            _writer.WriteLine($"[{method}] args: {string.Join(", ", arguments.Select(a => $"{a.Name}={a.Value}"))}"),
-        OnResult = (method, result) => _writer.WriteLine($"[{method}] result: {result}"),
-        OnException = (method, exception, arguments) =>
-            _writer.WriteLine($"[{method}] error: {exception.GetType().Name}: {exception.Message}"),
-        OnStop = _ => { }
-    }.ToNoneGeneric();
+        OnStart = (_, _) => null,
+        OnLogArguments = (_, _, methodName, arguments) =>
+            _writer.WriteLine($"[{methodName}] args: {string.Join(", ", arguments.Select(a => $"{a.Name}={a.Value}"))}"),
+        OnResult = (_, _, methodName, result) => _writer.WriteLine($"[{methodName}] result: {result}"),
+        OnException = (_, _, methodName, exception, _) =>
+            _writer.WriteLine($"[{methodName}] error: {exception.GetType().Name}: {exception.Message}"),
+        OnStop = (_, _, _) => { }
+    };
 }

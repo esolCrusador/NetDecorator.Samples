@@ -15,11 +15,11 @@ public class TracingDecorator : IDecorator
     public ExecutionHandler OnExecution() => new ExecutionHandler<Activity?>
     {
         OnStart = (className, methodName) => Source.StartActivity($"{className}.{methodName}"),
-        OnException = (activity, exception, arguments) =>
+        OnException = (activity, _, _, exception, arguments) =>
         {
             activity?.SetStatus(ActivityStatusCode.Error, exception.Message);
             activity?.AddException(exception);
         },
-        OnStop = activity => activity?.Dispose()
-    }.ToNoneGeneric();
+        OnStop = (activity, _, _) => activity?.Dispose()
+    };
 }

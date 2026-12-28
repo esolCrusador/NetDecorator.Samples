@@ -3,3 +3,7 @@ obj/
 artifacts/
 .vs/
 *.user
+
+# NCrunch per-user caches and temp projects
+.NCrunch_*/
+nCrunchTemp_*.csproj

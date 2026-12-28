@@ -4,9 +4,9 @@ using NetDecorator;
 namespace MetricsSample;
 
 /// <summary>
-/// Metrics-only decorator: the session state is the start timestamp plus the
-/// method name; <c>OnStop</c> records the elapsed milliseconds to the histogram.
-/// No <see cref="System.Diagnostics.Activity"/>, no timer objects.
+/// Metrics-only decorator: the session state is just the start timestamp;
+/// <c>OnStop</c> records the elapsed milliseconds to the histogram tagged
+/// with the method name. No <see cref="System.Diagnostics.Activity"/>, no timer objects.
 /// </summary>
 public class MetricsDecorator : IDecorator
 {
@@ -18,13 +18,13 @@ public class MetricsDecorator : IDecorator
     private static readonly Histogram<long> Duration = Meter.CreateHistogram<long>(
         HistogramName, unit: "ms", description: "Decorated call duration");
 
-    public ExecutionHandler OnExecution() => new ExecutionHandler<(long StartTicks, string Method)>
+    public ExecutionHandler OnExecution() => new ExecutionHandler<long>
     {
-        OnStart = (className, methodName) => (DateTimeOffset.UtcNow.UtcTicks, $"{className}.{methodName}"),
-        OnStop = state =>
+        OnStart = (_, _) => DateTimeOffset.UtcNow.UtcTicks,
+        OnStop = (startTicks, className, methodName) =>
         {
-            var elapsedMs = (DateTimeOffset.UtcNow.UtcTicks - state.StartTicks) / TimeSpan.TicksPerMillisecond;
-            Duration.Record(elapsedMs, new KeyValuePair<string, object?>("method", state.Method));
+            var elapsedMs = (DateTimeOffset.UtcNow.UtcTicks - startTicks) / TimeSpan.TicksPerMillisecond;
+            Duration.Record(elapsedMs, new KeyValuePair<string, object?>("method", $"{className}.{methodName}"));
         }
-    }.ToNoneGeneric();
+    };
 }

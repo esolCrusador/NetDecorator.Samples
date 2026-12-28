@@ -25,20 +25,20 @@ public class TracingAndMetricsDecorator : IDecorator
     public ExecutionHandler OnExecution() => new ExecutionHandler<Activity?>
     {
         OnStart = (className, methodName) => Source.StartActivity($"{className}.{methodName}"),
-        OnException = (activity, exception, arguments) =>
+        OnException = (activity, _, _, exception, arguments) =>
         {
             activity?.SetStatus(ActivityStatusCode.Error, exception.Message);
             activity?.AddException(exception);
         },
-        OnStop = activity =>
+        OnStop = (activity, className, methodName) =>
         {
             if (activity is null)
                 return;
 
             var elapsedMs = (long)Math.Round((DateTimeOffset.UtcNow - activity.StartTimeUtc).TotalMilliseconds);
             activity.SetTag("duration.ms", elapsedMs);
-            Duration.Record(elapsedMs, new KeyValuePair<string, object?>("method", activity.OperationName));
+            Duration.Record(elapsedMs, new KeyValuePair<string, object?>("method", $"{className}.{methodName}"));
             activity.Dispose();
         }
-    }.ToNoneGeneric();
+    };
 }
