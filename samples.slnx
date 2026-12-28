@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="samples/01-Tracing/TracingSample/TracingSample.csproj" />
+  <Project Path="samples/01-Tracing/TracingSample.Tests/TracingSample.Tests.csproj" />
+  <Project Path="samples/02-Logging/LoggingSample/LoggingSample.csproj" />
+  <Project Path="samples/02-Logging/LoggingSample.Tests/LoggingSample.Tests.csproj" />
+  <Project Path="samples/03-Metrics/MetricsSample/MetricsSample.csproj" />
+  <Project Path="samples/03-Metrics/MetricsSample.Tests/MetricsSample.Tests.csproj" />
+  <Project Path="samples/04-TracingAndMetrics/TracingAndMetricsSample/TracingAndMetricsSample.csproj" />
+  <Project Path="samples/04-TracingAndMetrics/TracingAndMetricsSample.Tests/TracingAndMetricsSample.Tests.csproj" />
+</Solution>
