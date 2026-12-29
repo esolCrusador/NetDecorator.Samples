@@ -8,10 +8,9 @@ When adding or modifying samples, follow the library's usage guidance:
   tight loops. Measured on .NET 10 (see NetDecorator README → Benchmarks):
   the no-op wrapper costs ~5–6 ns and 0 B, but an enabled `Activity` span
   costs ~220 ns and ~550 B per call (listener-free: ~66 ns / 136 B).
-- Production decorators should cache their `ExecutionHandler` (build once,
-  return the same instance from `OnExecution()`). These samples keep
-  `OnExecution()` minimal for readability — don't copy the per-call
-  allocation into production code.
+- Initialize the handler once via the get-only property
+  (`public ExecutionHandler ExecutionHandler { get; }`, auto-property initializer
+  or constructor assignment) — never allocate a fresh handler per call.
 - Conversion from `ExecutionHandler<TSession>` to `ExecutionHandler` is
   implicit — no need to call `.ToNoneGeneric()` explicitly.
 - Leave optional hooks (`OnResult`, `OnException`, `OnLogArguments`) null

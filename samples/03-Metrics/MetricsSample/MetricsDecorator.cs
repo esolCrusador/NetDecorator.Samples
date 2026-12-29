@@ -18,7 +18,7 @@ public class MetricsDecorator : IDecorator
     private static readonly Histogram<long> Duration = Meter.CreateHistogram<long>(
         HistogramName, unit: "ms", description: "Decorated call duration");
 
-    public ExecutionHandler OnExecution() => new ExecutionHandler<long>
+    public ExecutionHandler ExecutionHandler { get; } = new ExecutionHandler<long>
     {
         OnStart = (_, _) => DateTimeOffset.UtcNow.UtcTicks,
         OnStop = (startTicks, className, methodName) =>

@@ -22,7 +22,7 @@ public class TracingAndMetricsDecorator : IDecorator
     private static readonly Histogram<long> Duration = Meter.CreateHistogram<long>(
         HistogramName, unit: "ms", description: "Decorated call duration");
 
-    public ExecutionHandler OnExecution() => new ExecutionHandler<Activity?>
+    public ExecutionHandler ExecutionHandler { get; } = new ExecutionHandler<Activity?>
     {
         OnStart = (className, methodName) => Source.StartActivity($"{className}.{methodName}"),
         OnException = (activity, _, _, exception, arguments) =>

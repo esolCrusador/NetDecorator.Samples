@@ -12,7 +12,7 @@ public class TracingDecorator : IDecorator
 
     private static readonly ActivitySource Source = new(SourceName);
 
-    public ExecutionHandler OnExecution() => new ExecutionHandler<Activity?>
+    public ExecutionHandler ExecutionHandler { get; } = new ExecutionHandler<Activity?>
     {
         OnStart = (className, methodName) => Source.StartActivity($"{className}.{methodName}"),
         OnException = (activity, _, _, exception, arguments) =>

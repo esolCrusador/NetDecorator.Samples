@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <!-- Samples consume the published NetDecorator package; bump here only. -->
-    <NetDecoratorVersion>1.1.2</NetDecoratorVersion>
+    <NetDecoratorVersion>1.2.0</NetDecoratorVersion>
   </PropertyGroup>
 
 </Project>
